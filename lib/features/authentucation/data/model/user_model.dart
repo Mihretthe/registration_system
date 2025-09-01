@@ -4,7 +4,7 @@ class UserModel extends User {
 
   final String name;
   final String email;
-  final bool role;
+  final String role;
 
   UserModel({required this.name, required this.email, required this.role}):super(email: email, name: name, role: role);
 

@@ -19,7 +19,7 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
 
   Future<void> _onLogin(LoginEvent event, Emitter<AuthenticationState> emit) async{
     emit(AuthenticationLoading());
-    final result = await loginUsecase(email: event.email, password: event.password);
+    final result = await loginUsecase(email: event.email, password: event.password, role: event.role);
 
     result.fold(
       (failure) => emit(AuthenticationFailure(message: failure.message)),

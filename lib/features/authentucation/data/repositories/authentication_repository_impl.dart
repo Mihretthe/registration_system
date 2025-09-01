@@ -11,10 +11,10 @@ class AuthenticationRepositoryImpl extends AuthenticationRepository {
   AuthenticationRepositoryImpl({required this.authenticationRemoteDataSource});
 
   @override
-  Future<Either<Failure, User>> login({String? email, String? password}) async {
+  Future<Either<Failure, User>> login({String? email, String? password, String? role}) async {
     try{
 
-      final result = await authenticationRemoteDataSource.login(email ?? '', password ?? '');
+      final result = await authenticationRemoteDataSource.login(email ?? '', password ?? '', role ?? '');
       return result;
 
     } catch (e){
@@ -34,10 +34,10 @@ class AuthenticationRepositoryImpl extends AuthenticationRepository {
   }
 
   @override
-  Future<Either<Failure, User>> register({String? email, String? name,String? password,bool? role}) async {
+  Future<Either<Failure, User>> register({String? email, String? name,String? password,String? role}) async {
     try{
 
-      final result = await authenticationRemoteDataSource.register(email ?? '', password ?? '', name ?? '', role ?? false);
+      final result = await authenticationRemoteDataSource.register(email ?? '', password ?? '', name ?? '', role ?? '');
       return result;
     } catch (e){
       throw Exception(e);

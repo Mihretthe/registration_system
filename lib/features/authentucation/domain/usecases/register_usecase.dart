@@ -8,7 +8,7 @@ class RegisterUsecase {
 
   RegisterUsecase({required this.authenticationRepository});
 
-  Future<Either<Failure, User>> call({String? email, String? password, bool? role, String? name}){
+  Future<Either<Failure, User>> call({String? email, String? password, String? role, String? name}){
     return authenticationRepository.register(email: email,password:  password,role: role, name: name);
   }
 }

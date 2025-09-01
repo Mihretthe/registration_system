@@ -19,8 +19,8 @@ class _LoginPageState extends State<LoginPage> {
   bool _isPasswordVisible = false;
 
   static const Color primaryBlue = Color(0xFF1565C0);
-  static const Color lightBlue = Color(0xFF42A5F5);
-  static const Color darkBlue = Color(0xFF0D47A1);
+  // static const Color lightBlue = Color(0xFF42A5F5);
+  // static const Color darkBlue = Color(0xFF0D47A1);
   static const Color backgroundColor = Color(0xFFF8FAFC);
   static const Color cardColor = Colors.white;
   static const Color textPrimary = Color(0xFF1A202C);
@@ -254,6 +254,7 @@ class _LoginPageState extends State<LoginPage> {
                                           LoginEvent(
                                             email: emailController.text.trim(),
                                             password: passwordController.text,
+                                            role: role
                                           ),
                                         );
                                       }
