@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "298134980779",
+    "project_id": "collage-app-289c9",
+    "storage_bucket": "collage-app-289c9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:298134980779:android:8353f1e1bc2c9189320fee",
+        "android_client_info": {
+          "package_name": "com.example.registration_system"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBptpUAYNlFzf2ez2JmwA-r968qOnpFutg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
