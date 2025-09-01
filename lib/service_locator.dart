@@ -25,9 +25,10 @@ Future<void> setUp() async{
   getIt.registerLazySingleton<fb.FirebaseAuth>(() => fb.FirebaseAuth.instance);
   getIt.registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance);
 
+
   // Register AuthenticationRemoteDataSource
   getIt.registerLazySingleton<AuthenticationRemoteDataSource>(
-    () => AuthenticationRemoteDataSourceImpl(firebaseAuth: getIt()),
+    () => AuthenticationRemoteDataSourceImpl(firebaseAuth: getIt(), firestore: getIt()),
   );
   getIt.registerLazySingleton<AuthenticationRepository>(() => AuthenticationRepositoryImpl(authenticationRemoteDataSource: getIt()));
   getIt.registerLazySingleton(() => LoginUsecase(authenticationRepository: getIt()));

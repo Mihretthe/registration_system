@@ -15,6 +15,7 @@ class _SignUpPageState extends State<SignUpPage> {
   final TextEditingController nameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
+   static const Color primaryBlue = Color(0xFF1565C0);
   final _formKey = GlobalKey<FormState>();
   String role = "Student";
   bool _isPasswordVisible = false;
@@ -28,7 +29,7 @@ class _SignUpPageState extends State<SignUpPage> {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Color(0xFF1E40AF)),
-          onPressed: () => Navigator.pop(context),
+          onPressed: () => Navigator.pushReplacementNamed(context, "/login"),
         ),
         title: const Text(
           "Create Account",
@@ -55,7 +56,7 @@ class _SignUpPageState extends State<SignUpPage> {
                 backgroundColor: const Color(0xFF059669),
               ),
             );
-            Navigator.pop(context);
+            Navigator.pushReplacementNamed(context, "/login");
           }
         },
         child: SafeArea(
@@ -236,7 +237,62 @@ class _SignUpPageState extends State<SignUpPage> {
                               fillColor: const Color(0xFFF9FAFB),
                             ),
                           ),
+                          const SizedBox(height: 20),
                           
+                          const Text(
+                            "I am a:",
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFF374151),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      border: Border.all(color: Colors.grey.shade300),
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: Column(
+                                      children: [
+                                        RadioListTile<String>(
+                                          title: Row(
+                                            children: [
+                                              Icon(Icons.person, color: primaryBlue, size: 20),
+                                              const SizedBox(width: 8),
+                                              const Text('Student'),
+                                            ],
+                                          ),
+                                          value: 'Student',
+                                          groupValue: role,
+                                          activeColor: primaryBlue,
+                                          onChanged: (value) {
+                                            setState(() {
+                                              role = value!;
+                                            });
+                                          },
+                                        ),
+                                        Divider(height: 1, color: Colors.grey.shade300),
+                                        RadioListTile<String>(
+                                          title: Row(
+                                            children: [
+                                              Icon(Icons.school, color: primaryBlue, size: 20),
+                                              const SizedBox(width: 8),
+                                              const Text('College'),
+                                            ],
+                                          ),
+                                          value: 'College',
+                                          groupValue: role,
+                                          activeColor: primaryBlue,
+                                          onChanged: (value) {
+                                            setState(() {
+                                              role = value!;
+                                            });
+                                          },
+                                        ),
+                                      ],
+                                    ),
+                                  ),
                           const SizedBox(height: 32),
                           
                           BlocBuilder<AuthenticationBloc, AuthenticationState>(
@@ -254,7 +310,7 @@ class _SignUpPageState extends State<SignUpPage> {
                                                 name: nameController.text,
                                                 email: emailController.text,
                                                 password: passwordController.text,
-                                                role: role == "College",
+                                                role: "College",
                                               ),
                                             );
                                           }
@@ -306,7 +362,7 @@ class _SignUpPageState extends State<SignUpPage> {
                         ),
                       ),
                       TextButton(
-                        onPressed: () => Navigator.pop(context),
+                        onPressed: () => Navigator.pushReplacementNamed(context, "/login"),
                         child: const Text(
                           "Sign In",
                           style: TextStyle(

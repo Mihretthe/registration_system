@@ -7,7 +7,7 @@ class LoginUsecase {
   AuthenticationRepository authenticationRepository;
   LoginUsecase({required this.authenticationRepository});
 
-  Future<Either<Failure, User>> call({String? email, String? password}){
-    return authenticationRepository.login(email: email,password:  password);
+  Future<Either<Failure, User>> call({String? email, String? password, String? role}){
+    return authenticationRepository.login(email: email,password:  password, role: role);
   }
 }
