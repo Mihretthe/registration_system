@@ -310,7 +310,7 @@ class _SignUpPageState extends State<SignUpPage> {
                                                 name: nameController.text,
                                                 email: emailController.text,
                                                 password: passwordController.text,
-                                                role: "College",
+                                                role: role,
                                               ),
                                             );
                                           }

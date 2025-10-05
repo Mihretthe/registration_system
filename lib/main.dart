@@ -3,11 +3,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:registration_system/features/authentucation/presentation/bloc/authentication_bloc.dart';
 import 'package:registration_system/features/authentucation/presentation/pages/login_page.dart';
-import 'package:registration_system/features/authentucation/presentation/pages/sign_up_page.dart';
-import 'package:registration_system/features/student/presentation/bloc/student_bloc.dart';
-import 'package:registration_system/features/student/presentation/pages/add_applications_page.dart';
-import 'package:registration_system/features/student/presentation/pages/answer_list_page.dart';
-import 'package:registration_system/features/student/presentation/pages/applications_list_page.dart';
+import 'package:registration_system/features/applications/presentation/bloc/application_bloc.dart';
 import 'package:registration_system/service_locator.dart';
 import 'firebase_options.dart';
 
@@ -26,24 +22,16 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var authenticationBloc = getIt<AuthenticationBloc>();
-    var studentBloc = getIt<StudentBloc>();
+    var applicationBloc = getIt<ApplicationBloc>();
 
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => authenticationBloc),
-        BlocProvider(create: (context) => studentBloc),
+        BlocProvider(create: (context) => applicationBloc),
       ],
       child: MaterialApp(
         title: 'Registration System',
-      initialRoute: '/login',
-      routes: {
-        '/login': (context) => LoginPage(),
-        '/applicationlist': (context) => ApplicationsListPage(),
-        
-          '/addapplication': (context) => AddApplicationPage(),
-        '/signup': (context) => SignUpPage(),
-        '/answerslist': (context) => AnswersListPage(),
-      },
+        home: LoginPage(),
         debugShowCheckedModeBanner: false,
       ),
     );
